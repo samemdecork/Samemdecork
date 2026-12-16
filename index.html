@@ -329,6 +329,17 @@
         </div>
     </section>
 
+    <!-- نافذة تكبير صور أعمالنا -->
+    <div id="workLightboxModal" class="fixed inset-0 bg-black/90 z-[99999] hidden items-center justify-center p-4" onclick="closeWorkLightbox()">
+        <div class="relative max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeWorkLightbox()" class="self-end mb-2 bg-white text-black px-4 py-1.5 rounded-full font-bold text-sm hover:bg-gray-200 transition cursor-pointer">
+                ✕ إغلاق
+            </button>
+            <img id="workLightboxImg" src="" alt="معاينة العمل" class="max-h-[80vh] w-auto rounded-lg shadow-2xl object-contain bg-black">
+            <p id="workLightboxCaption" class="text-gray-200 text-sm font-bold mt-3 text-center"></p>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="bg-[#0e1511] text-gray-400 py-8 text-center">
         <strong class="text-white" data-i18n="footer_brand">صمم ديكورك</strong> © 2026<br>
@@ -348,7 +359,7 @@
         <button onclick="stopTTS()" class="text-gray-800 hover:text-red-600 text-xl font-bold">⏹️</button>
     </div>
 
-    <!-- زر صغير ومخفي لتشغيل جولة الفيديو (ما كيغطيش الشاشة فالتليفون) -->
+    <!-- زر صغير ومخفي لتشغيل جولة الفيديو -->
     <div id="tourControlPanel" class="fixed bottom-6 left-6 z-40">
         <button onclick="toggleTourMenu()" class="w-11 h-11 bg-black/80 text-white rounded-full shadow-lg flex items-center justify-center border border-white/20 hover:bg-black transition" title="أدوات تصوير الفيديو">
             🎬
@@ -846,12 +857,12 @@
         }
 
         // ==========================================
-        // 6. معرض "أعمالنا" من مجلد images/ + إضافة محلية مؤقتة (+)
+        // 6. معرض "أعمالنا" من مجلد images/ + إضافة محلية مؤقتة (+) + تكبير الصور
         // ==========================================
         const WORKS_STORAGE_KEY = "samemdec_works_extra_v1";
 
         const repoWorksFiles = [
-            // الأحدث (9 hours ago)
+            // الأحدث
             "1797379806489.jpg",
             "1797379861100.jpg",
             "20261202_142954.jpg",
@@ -892,6 +903,30 @@
             "hero-3.webp"
         ];
 
+        function openWorkLightbox(src, caption) {
+            const modal = document.getElementById("workLightboxModal");
+            const img = document.getElementById("workLightboxImg");
+            const cap = document.getElementById("workLightboxCaption");
+            if (!modal || !img) return;
+            img.src = src;
+            if (cap) cap.textContent = caption || "";
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeWorkLightbox() {
+            const modal = document.getElementById("workLightboxModal");
+            const img = document.getElementById("workLightboxImg");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            if (img) img.src = "";
+        }
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closeWorkLightbox();
+        });
+
         function getExtraWorks() {
             try {
                 const raw = localStorage.getItem(WORKS_STORAGE_KEY);
@@ -928,8 +963,8 @@
             const allItems = [...extraItems, ...repoItems];
 
             gallery.innerHTML = allItems.map(item => `
-                <div class="h-52 bg-gray-200 rounded-lg overflow-hidden">
-                    <img src="${item.src}" alt="${item.alt || 'عمل صمم ديكورك'}" loading="lazy" class="w-full h-full object-cover hover:scale-110 transition duration-500">
+                <div onclick="openWorkLightbox('${item.src.replace(/'/g, "\\'")}', '${(item.alt || '').replace(/'/g, "\\'")}')" class="h-52 bg-gray-200 rounded-lg overflow-hidden cursor-pointer relative group">
+                    <img src="${item.src}" alt="${item.alt || 'عمل صمم ديكورك'}" loading="lazy" onerror="this.closest('div').style.display='none'" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                 </div>
             `).join("");
         }

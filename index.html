@@ -305,15 +305,23 @@
     <!-- 8. أعمالنا -->
     <section id="works" class="py-20 bg-white text-center">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-12">
-                <h2 data-i18n="works_title" class="text-3xl font-black text-gray-900 mt-2">أعمالنا</h2>
+            <div class="mb-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <h2 data-i18n="works_title" class="text-3xl font-black text-gray-900">أعمالنا</h2>
+
+                <!-- زر + لرفع عدة صور دفعة وحدة مباشرة من الموقع -->
+                <div class="flex items-center gap-3">
+                    <input type="file" id="addWorksInput" accept="image/*" multiple class="hidden">
+                    <button type="button" id="addWorksBtn" onclick="document.getElementById('addWorksInput').click()" title="رفع صور جديدة" class="w-12 h-12 rounded-full bg-[#17211c] text-white text-2xl font-black flex items-center justify-center shadow-md hover:bg-black hover:scale-105 transition cursor-pointer">
+                        +
+                    </button>
+                    <span class="text-xs sm:text-sm font-bold text-gray-600">إضافة صور</span>
+                    <button type="button" id="resetWorksBtn" onclick="resetAddedWorks()" title="إرجاع الصور الأصلية" class="text-xs font-bold text-red-600 hover:underline px-2 py-1">
+                        إعادة ضبط
+                    </button>
+                </div>
             </div>
-            <div id="works-gallery" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 p-2 rounded-xl">
-                <div class="h-52 bg-gray-200 rounded-lg overflow-hidden"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400&q=80" class="w-full h-full object-cover hover:scale-110 transition duration-500"></div>
-                <div class="h-52 bg-gray-200 rounded-lg overflow-hidden"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80" class="w-full h-full object-cover hover:scale-110 transition duration-500"></div>
-                <div class="h-52 bg-gray-200 rounded-lg overflow-hidden"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=400&q=80" class="w-full h-full object-cover hover:scale-110 transition duration-500"></div>
-                <div class="h-52 bg-gray-200 rounded-lg overflow-hidden"><img src="https://images.unsplash.com/photo-1556910103-1c02745a872f?w=400&q=80" class="w-full h-full object-cover hover:scale-110 transition duration-500"></div>
-            </div>
+
+            <div id="works-gallery" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 p-2 rounded-xl"></div>
             
             <a href="works.html" data-i18n="works_btn" class="inline-block bg-[#17211c] text-white px-8 py-3 rounded-md font-bold hover:bg-black transition">
                 شوف أعمالنا كاملة
@@ -681,7 +689,7 @@
             {
                 element: "#methods",
                 badge: "الخطوة 2 من 7",
-                title: "جوج طرق للتصميم + شرح بالصوت",
+                title: "جوج طرق باش نصممو ليك + شرح بالصوت",
                 desc: "اختار الطريقة المختصرة السريعة بالأوديو، أو الطريقة الدقيقة بـ 3D. وتقدر تضغط على زر الباف 🔊 باش تسمع الشرح!",
                 duration: 6000,
                 action: () => {
@@ -836,6 +844,87 @@
 
             runStep(0);
         }
+
+        // ==========================================
+        // 6. معرض "أعمالنا" + زر (+) لرفع عدة صور دفعة وحدة
+        // ==========================================
+        const WORKS_STORAGE_KEY = "samemdec_works_gallery_v1";
+
+        const defaultWorks = [
+            { src: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400&q=80", alt: "عمل منفذ - صمم ديكورك" },
+            { src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80", alt: "ديكور عصري - صمم ديكورك" },
+            { src: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=400&q=80", alt: "صالون وتصميم - صمم ديكورك" },
+            { src: "https://images.unsplash.com/photo-1556910103-1c02745a872f?w=400&q=80", alt: "مطبخ وديكور - صمم ديكورك" }
+        ];
+
+        function getSavedWorks() {
+            try {
+                const raw = localStorage.getItem(WORKS_STORAGE_KEY);
+                if (!raw) return [...defaultWorks];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) && parsed.length ? parsed : [...defaultWorks];
+            } catch (e) {
+                return [...defaultWorks];
+            }
+        }
+
+        function saveWorks(list) {
+            try {
+                localStorage.setItem(WORKS_STORAGE_KEY, JSON.stringify(list));
+            } catch (e) {
+                alert("مساحة التخزين المؤقت في المتصفح ممتلئة بسبب حجم الصور. جرب اختيار عدد أقل أو صور أخف حجماً.");
+            }
+        }
+
+        function resetAddedWorks() {
+            localStorage.removeItem(WORKS_STORAGE_KEY);
+            renderWorksGallery();
+        }
+
+        function renderWorksGallery() {
+            const gallery = document.getElementById("works-gallery");
+            if (!gallery) return;
+
+            const items = getSavedWorks();
+            gallery.innerHTML = items.map(item => `
+                <div class="h-52 bg-gray-200 rounded-lg overflow-hidden">
+                    <img src="${item.src}" alt="${item.alt || 'عمل صمم ديكورك'}" loading="lazy" class="w-full h-full object-cover hover:scale-110 transition duration-500">
+                </div>
+            `).join("");
+        }
+
+        const addWorksInput = document.getElementById("addWorksInput");
+        if (addWorksInput) {
+            addWorksInput.addEventListener("change", function (event) {
+                const files = Array.from(event.target.files || []);
+                if (!files.length) return;
+
+                const imageFiles = files.filter(file => file.type.startsWith("image/"));
+                if (!imageFiles.length) return;
+
+                Promise.all(
+                    imageFiles.map(file => new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve({
+                            src: reader.result,
+                            alt: file.name.replace(/\.[^/.]+$/, "")
+                        });
+                        reader.onerror = reject;
+                        reader.readAsDataURL(file);
+                    }))
+                ).then(newItems => {
+                    const current = getSavedWorks();
+                    const updated = [...newItems, ...current];
+                    saveWorks(updated);
+                    renderWorksGallery();
+                    event.target.value = "";
+                }).catch(() => {
+                    alert("وقع خطأ أثناء قراءة بعض الصور.");
+                });
+            });
+        }
+
+        renderWorksGallery();
     </script>
 </body>
 </html>

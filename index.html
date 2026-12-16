@@ -194,7 +194,7 @@
                     </button>
 
                     <div class="w-16 h-16 bg-[#17211c] text-white rounded-2xl flex items-center justify-center mb-6 shadow-md">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
                     </div>
                     <h3 data-i18n="precise_title" class="text-2xl font-bold text-gray-900 mb-3">الطريقة الدقيقة (3D)</h3>
                     <p data-i18n="precise_desc" class="text-gray-600 mb-6 leading-relaxed">
@@ -308,14 +308,14 @@
             <div class="mb-12 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <h2 data-i18n="works_title" class="text-3xl font-black text-gray-900">أعمالنا</h2>
 
-                <!-- زر + لرفع عدة صور دفعة وحدة مباشرة من الموقع -->
+                <!-- أدوات إضافة صور محلية مؤقتة في المتصفح -->
                 <div class="flex items-center gap-3">
                     <input type="file" id="addWorksInput" accept="image/*" multiple class="hidden">
-                    <button type="button" id="addWorksBtn" onclick="document.getElementById('addWorksInput').click()" title="رفع صور جديدة" class="w-12 h-12 rounded-full bg-[#17211c] text-white text-2xl font-black flex items-center justify-center shadow-md hover:bg-black hover:scale-105 transition cursor-pointer">
+                    <button type="button" id="addWorksBtn" onclick="document.getElementById('addWorksInput').click()" title="إضافة صور مؤقتة من الجهاز" class="w-11 h-11 rounded-full bg-[#17211c] text-white text-2xl font-black flex items-center justify-center shadow-md hover:bg-black hover:scale-105 transition cursor-pointer">
                         +
                     </button>
                     <span class="text-xs sm:text-sm font-bold text-gray-600">إضافة صور</span>
-                    <button type="button" id="resetWorksBtn" onclick="resetAddedWorks()" title="إرجاع الصور الأصلية" class="text-xs font-bold text-red-600 hover:underline px-2 py-1">
+                    <button type="button" id="resetWorksBtn" onclick="resetAddedWorks()" title="إرجاع معرض مجلد images/" class="text-xs font-bold text-red-600 hover:underline px-2 py-1">
                         إعادة ضبط
                     </button>
                 </div>
@@ -846,33 +846,67 @@
         }
 
         // ==========================================
-        // 6. معرض "أعمالنا" + زر (+) لرفع عدة صور دفعة وحدة
+        // 6. معرض "أعمالنا" من مجلد images/ + إضافة محلية مؤقتة (+)
         // ==========================================
-        const WORKS_STORAGE_KEY = "samemdec_works_gallery_v1";
+        const WORKS_STORAGE_KEY = "samemdec_works_extra_v1";
 
-        const defaultWorks = [
-            { src: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400&q=80", alt: "عمل منفذ - صمم ديكورك" },
-            { src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80", alt: "ديكور عصري - صمم ديكورك" },
-            { src: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=400&q=80", alt: "صالون وتصميم - صمم ديكورك" },
-            { src: "https://images.unsplash.com/photo-1556910103-1c02745a872f?w=400&q=80", alt: "مطبخ وديكور - صمم ديكورك" }
+        const repoWorksFiles = [
+            // الأحدث (9 hours ago)
+            "1797379806489.jpg",
+            "1797379861100.jpg",
+            "20261202_142954.jpg",
+            "20261202_142959.jpg",
+            "20261210_182509.jpg",
+            "20261210_182519.jpg",
+            "IMG-20261125-WA0027.jpg",
+            "IMG-20261125-WA0028.jpg",
+            "IMG-20261125-WA0033.jpg",
+            "IMG-20261125-WA0038.jpg",
+            "IMG-20261125-WA0041.jpg",
+
+            // باقي صور المجلد
+            "20260819_215233.jpg",
+            "FB_IMG_1786711521213.jpg",
+            "FB_IMG_1786711526345.jpg",
+            "FB_IMG_1786711581771.jpg",
+            "FB_IMG_1786711622353.jpg",
+            "FB_IMG_1786711624858.jpg",
+            "FB_IMG_1786711712988.jpg",
+            "FB_IMG_1786711715911.jpg",
+            "FB_IMG_1786711730578.jpg",
+            "FB_IMG_1786711783472.jpg",
+            "FB_IMG_1786711856267.jpg",
+            "FB_IMG_1786711877982.jpg",
+            "FB_IMG_1786711883793.jpg",
+            "IMG-20260818-WA0121.jpg",
+            "IMG-20260819-WA0012.jpg",
+            "IMG-20260822-WA0026.jpg",
+            "ab7fbbdb-a815-40fa-968e-88f2bc830779.png",
+            "ai-design.jpg",
+            "bedroom.jpg",
+            "cabinets.jpg",
+            "dressing.jpg",
+            "entrance.jpg",
+            "file_00000000b4607243b25a275768364910_064604.png",
+            "hero-2.webp",
+            "hero-3.webp"
         ];
 
-        function getSavedWorks() {
+        function getExtraWorks() {
             try {
                 const raw = localStorage.getItem(WORKS_STORAGE_KEY);
-                if (!raw) return [...defaultWorks];
-                const parsed = JSON.parse(raw);
-                return Array.isArray(parsed) && parsed.length ? parsed : [...defaultWorks];
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
             } catch (e) {
-                return [...defaultWorks];
+                return [];
             }
         }
 
-        function saveWorks(list) {
+        function saveExtraWorks(items) {
             try {
-                localStorage.setItem(WORKS_STORAGE_KEY, JSON.stringify(list));
+                localStorage.setItem(WORKS_STORAGE_KEY, JSON.stringify(items));
             } catch (e) {
-                alert("مساحة التخزين المؤقت في المتصفح ممتلئة بسبب حجم الصور. جرب اختيار عدد أقل أو صور أخف حجماً.");
+                alert("مساحة التخزين المؤقت في المتصفح ممتلئة بسبب حجم الصور. ارفع الصور مباشرة إلى مجلد images/ على GitHub لتظهر للجميع بشكل دائم.");
             }
         }
 
@@ -885,8 +919,15 @@
             const gallery = document.getElementById("works-gallery");
             if (!gallery) return;
 
-            const items = getSavedWorks();
-            gallery.innerHTML = items.map(item => `
+            const extraItems = getExtraWorks();
+            const repoItems = repoWorksFiles.map((fileName, idx) => ({
+                src: `images/${fileName}`,
+                alt: `عمل صمم ديكورك رقم ${idx + 1}`
+            }));
+
+            const allItems = [...extraItems, ...repoItems];
+
+            gallery.innerHTML = allItems.map(item => `
                 <div class="h-52 bg-gray-200 rounded-lg overflow-hidden">
                     <img src="${item.src}" alt="${item.alt || 'عمل صمم ديكورك'}" loading="lazy" class="w-full h-full object-cover hover:scale-110 transition duration-500">
                 </div>
@@ -913,9 +954,8 @@
                         reader.readAsDataURL(file);
                     }))
                 ).then(newItems => {
-                    const current = getSavedWorks();
-                    const updated = [...newItems, ...current];
-                    saveWorks(updated);
+                    const currentExtra = getExtraWorks();
+                    saveExtraWorks([...newItems, ...currentExtra]);
                     renderWorksGallery();
                     event.target.value = "";
                 }).catch(() => {

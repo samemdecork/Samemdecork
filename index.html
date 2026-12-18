@@ -116,9 +116,9 @@
             </a>
             
             <nav class="hidden md:flex gap-8 font-bold text-gray-300 text-sm">
+                <a href="#works" data-i18n="nav_works" class="hover:text-white transition">أعمالنا</a>
                 <a href="#methods" data-i18n="nav_methods" class="hover:text-white transition">طرق التصميم</a>
                 <a href="#configurator" data-i18n="nav_3d" class="hover:text-white transition">مصمم 3D</a>
-                <a href="#works" data-i18n="nav_works" class="hover:text-white transition">أعمالنا</a>
                 <a href="#special" data-i18n="nav_services" class="hover:text-white transition">خدماتنا</a>
             </nav>
 
@@ -132,8 +132,35 @@
         </div>
     </header>
 
-    <!-- 3. الواجهة الرئيسية -->
-    <section id="hero-section" class="hero pt-20">
+    <!-- 3. أعمالنا (توضع هنا مباشرة بعد الهيدر لتظهر هي الأولى) -->
+    <section id="works" class="py-20 bg-white text-center pt-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <h2 data-i18n="works_title" class="text-3xl font-black text-gray-900">أعمالنا</h2>
+
+                <!-- أدوات إضافة صور محلية مؤقتة في المتصفح -->
+                <div class="flex items-center gap-3">
+                    <input type="file" id="addWorksInput" accept="image/*" multiple class="hidden">
+                    <button type="button" id="addWorksBtn" onclick="document.getElementById('addWorksInput').click()" title="إضافة صور مؤقتة من الجهاز" class="w-11 h-11 rounded-full bg-[#17211c] text-white text-2xl font-black flex items-center justify-center shadow-md hover:bg-black hover:scale-105 transition cursor-pointer">
+                        +
+                    </button>
+                    <span class="text-xs sm:text-sm font-bold text-gray-600">إضافة صور</span>
+                    <button type="button" id="resetWorksBtn" onclick="resetAddedWorks()" title="إرجاع معرض مجلد images/" class="text-xs font-bold text-red-600 hover:underline px-2 py-1">
+                        إعادة ضبط
+                    </button>
+                </div>
+            </div>
+
+            <div id="works-gallery" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 p-2 rounded-xl"></div>
+            
+            <a href="works.html" data-i18n="works_btn" class="inline-block bg-[#17211c] text-white px-8 py-3 rounded-md font-bold hover:bg-black transition">
+                شوف أعمالنا كاملة
+            </a>
+        </div>
+    </section>
+
+    <!-- 4. الواجهة الرئيسية (السلايدر) -->
+    <section id="hero-section" class="hero">
         <div class="hero-slides">
             <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1556910103-1c02745a872f?w=1920&q=80');"></div>
             <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1920&q=80');"></div>
@@ -160,7 +187,7 @@
         </div>
     </section>
 
-    <!-- 4. التفرقة بين الطريقة المختصرة والدقيقة -->
+    <!-- 5. التفرقة بين الطريقة المختصرة والدقيقة -->
     <section id="methods" class="py-16 bg-white border-b border-gray-200 relative z-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10">
@@ -169,12 +196,10 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                <!-- الطريقة المختصرة -->
                 <div id="card-fast-method" class="bg-gray-50 border border-gray-200 p-8 rounded-2xl relative hover:shadow-lg transition">
                     <button id="ttsBtnFast" onclick="speakMethod('fast')" class="absolute top-6 left-6 w-10 h-10 bg-white border border-gray-300 rounded-full flex items-center justify-center shadow-sm hover:bg-gray-100 text-blue-600 transition" title="استمع للشرح">
                         🔊
                     </button>
-
                     <div class="w-16 h-16 bg-[#25D366] text-white rounded-2xl flex items-center justify-center mb-6 shadow-md">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
                     </div>
@@ -187,14 +212,12 @@
                     </a>
                 </div>
 
-                <!-- الطريقة الدقيقة -->
                 <div id="card-3d-method" class="bg-white border border-gray-200 p-8 rounded-2xl relative hover:shadow-lg transition shadow-sm">
                     <button id="ttsBtn3D" onclick="speakMethod('3d')" class="absolute top-6 left-6 w-10 h-10 bg-white border border-gray-300 rounded-full flex items-center justify-center shadow-sm hover:bg-gray-100 text-blue-600 transition" title="استمع للشرح">
                         🔊
                     </button>
-
                     <div class="w-16 h-16 bg-[#17211c] text-white rounded-2xl flex items-center justify-center mb-6 shadow-md">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
                     </div>
                     <h3 data-i18n="precise_title" class="text-2xl font-bold text-gray-900 mb-3">الطريقة الدقيقة (3D)</h3>
                     <p data-i18n="precise_desc" class="text-gray-600 mb-6 leading-relaxed">
@@ -208,7 +231,7 @@
         </div>
     </section>
 
-    <!-- 5. الطريقة المختصرة (الفورميلير والصوت) -->
+    <!-- 6. الطريقة المختصرة (الفورميلير والصوت) -->
     <section id="ai-request" class="py-20 bg-[#f5f5f3]">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10">
@@ -245,7 +268,7 @@
         </div>
     </section>
 
-    <!-- 6. الطريقة الدقيقة (مصمم 3D) -->
+    <!-- 7. الطريقة الدقيقة (مصمم 3D) -->
     <section id="configurator" class="py-20 bg-[#17211c] text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
@@ -281,7 +304,7 @@
         </div>
     </section>
 
-    <!-- 7. طابيسري وخدمات خاصة -->
+    <!-- 8. طابيسري وخدمات خاصة -->
     <section id="special" class="py-20 bg-[#e7e8e6]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
@@ -299,33 +322,6 @@
                     <a href="accessoires.html" data-i18n="acc_btn" class="inline-block bg-[#17211c] text-white px-8 py-3 rounded-md font-bold hover:bg-black transition">شوف المنتجات</a>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- 8. أعمالنا -->
-    <section id="works" class="py-20 bg-white text-center">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-12 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <h2 data-i18n="works_title" class="text-3xl font-black text-gray-900">أعمالنا</h2>
-
-                <!-- أدوات إضافة صور محلية مؤقتة في المتصفح -->
-                <div class="flex items-center gap-3">
-                    <input type="file" id="addWorksInput" accept="image/*" multiple class="hidden">
-                    <button type="button" id="addWorksBtn" onclick="document.getElementById('addWorksInput').click()" title="إضافة صور مؤقتة من الجهاز" class="w-11 h-11 rounded-full bg-[#17211c] text-white text-2xl font-black flex items-center justify-center shadow-md hover:bg-black hover:scale-105 transition cursor-pointer">
-                        +
-                    </button>
-                    <span class="text-xs sm:text-sm font-bold text-gray-600">إضافة صور</span>
-                    <button type="button" id="resetWorksBtn" onclick="resetAddedWorks()" title="إرجاع معرض مجلد images/" class="text-xs font-bold text-red-600 hover:underline px-2 py-1">
-                        إعادة ضبط
-                    </button>
-                </div>
-            </div>
-
-            <div id="works-gallery" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 p-2 rounded-xl"></div>
-            
-            <a href="works.html" data-i18n="works_btn" class="inline-block bg-[#17211c] text-white px-8 py-3 rounded-md font-bold hover:bg-black transition">
-                شوف أعمالنا كاملة
-            </a>
         </div>
     </section>
 
@@ -685,22 +681,31 @@
 
         const tourSteps = [
             {
-                element: "#hero-section",
-                badge: "البداية (1/7)",
+                element: "#works",
+                badge: "النظرة الأولى (1/7)",
                 title: "مرحباً بك في صمم ديكورك - حمزة اشطيبي",
-                desc: "دار عليك.. وديكور علينا! وتقدر تبدل لغة الموقع بين الدارجة والفرنسية من الفوق.",
+                desc: "أول ما كتدخل للموقع، كتلقى معرض أعمالنا المنفذة مباشرة! ويمكن ليك تكبر أي صورة.",
                 duration: 5500,
                 action: () => {
                     closeIntro();
                     window.scrollTo({top: 0, behavior: 'smooth'});
                     setTimeout(() => moveFakeCursorTo('#langToggleBtn', false), 1200);
-                    setTimeout(() => moveFakeCursorTo('#heroCtaBtn', true), 2800);
+                }
+            },
+            {
+                element: "#hero-section",
+                badge: "الخطوة 2 من 7",
+                title: "الواجهة الرئيسية: دار عليك وديكور علينا",
+                desc: "السلايدر الدوار كيعرض تصاميمنا، وتقدر تبدل لغة الموقع بين الدارجة والفرنسية من الفوق.",
+                duration: 6000,
+                action: () => {
+                    setTimeout(() => moveFakeCursorTo('#heroCtaBtn', true), 3000);
                 }
             },
             {
                 element: "#methods",
-                badge: "الخطوة 2 من 7",
-                title: "جوج طرق باش نصممو ليك + شرح بالصوت",
+                badge: "الخطوة 3 من 7",
+                title: "جوج طرق للتصميم + شرح بالصوت",
                 desc: "اختار الطريقة المختصرة السريعة بالأوديو، أو الطريقة الدقيقة بـ 3D. وتقدر تضغط على زر الباف 🔊 باش تسمع الشرح!",
                 duration: 6000,
                 action: () => {
@@ -710,7 +715,7 @@
             },
             {
                 element: "#aiFormBox",
-                badge: "الخطوة 3 من 7",
+                badge: "الخطوة 4 من 7",
                 title: "الطريقة الأولى: صور البلاصة واختار الستايل",
                 desc: "كتحط صورة المكان من تليفونك، وكتختار الستايل اللي بغيتي (كوزينة، ديكور تلفزة، صالون أو بيت نعاس).",
                 duration: 6000,
@@ -730,7 +735,7 @@
             },
             {
                 element: "#aiFormBox",
-                badge: "الخطوة 4 من 7",
+                badge: "الخطوة 5 من 7",
                 title: "سجل عباراتك بصوتك وصيفط للواتساب!",
                 desc: "ورك على الزر الأخضر وهضر بالدارجة باش تشرح طلبك، الموقع كيحول هضرتك لكتابة وكيرسلها مباشرة للواتساب.",
                 duration: 7000,
@@ -758,7 +763,7 @@
             },
             {
                 element: "#grid-3d-items",
-                badge: "الخطوة 5 من 7",
+                badge: "الخطوة 6 من 7",
                 title: "الطريقة الثانية: مصمم 3D بالمليمتر",
                 desc: "إيلا بغيتي تفصل بيديك، اختار المطبخ أو التلفاز أو الصالون وادخل لمحرك 3D باش تركب الصناديق والألوان.",
                 duration: 6000,
@@ -769,19 +774,9 @@
             },
             {
                 element: "#special-cards",
-                badge: "الخطوة 6 من 7",
-                title: "الطابيسري، الستور والإلكتروميناجي",
-                desc: "قسم خاص بالطابيسري والستائر والسدادر، وقسم لبيع الإكسسوارات والأجهزة الكهرومنزلية للمشاريع.",
-                duration: 5000,
-                action: () => {
-                    setTimeout(() => moveFakeCursorTo('#special-cards a', false), 1500);
-                }
-            },
-            {
-                element: "#works-gallery",
                 badge: "النهاية (7/7)",
-                title: "شوف أعمالنا وتواصل معنا فالواتساب",
-                desc: "تصفح مشاريعنا المنفذة، وتواصل مباشرة مع حمزة اشطيبي عبر أيقونة الواتساب لتحت!",
+                title: "الطابيسري، الستور والإلكتروميناجي + تواصل فالواتساب",
+                desc: "قسم خاص بالطابيسري والإكسسوارات، وتقدر تواصل مباشرة مع حمزة اشطيبي عبر أيقونة الواتساب أسفله!",
                 duration: 6000,
                 action: () => {
                     setTimeout(() => moveFakeCursorTo('#floatingWhatsapp', true), 2800);
